@@ -94,6 +94,23 @@ Le test automatisé de bout en bout (Edge sans fenêtre) couvre les points marqu
   - pas de doublon ;
   - bonnes réponses réparties sur A, B, C et D.
 
+## Conventions collectives et sujets d'examen
+
+- [ ] [auto] Page Conventions :
+  - 5 fiches et un tableau comparatif ;
+  - un statut par convention ;
+  - 5 liens Légifrance ;
+  - encadrés « Piège d'examen » ;
+  - ancres depuis les sujets.
+- [ ] Chaque règle conventionnelle chiffrée est marquée **À VÉRIFIER** : la relire sur Légifrance avant toute mise en production.
+- [ ] [auto] 5 sujets d'examen :
+  - chronomètre ;
+  - auto-vérification du brut et du net (exact ou écart) ;
+  - corrigé avec brut détaillé, bulletin du moteur et réponses ;
+  - XP et historique.
+- [ ] [auto] Tests du moteur : pour chaque sujet, le brut du corrigé est égal, ligne par ligne, au brut calculé par le moteur (`tests/cas-examen.test.ts`).
+- [ ] [auto] Moteur : heures majorées à taux conventionnel (10 %, 20 %…) et cotisations conventionnelles de prévoyance (assiette CSG, forfait social), testées dans `tests/conventions.test.ts`.
+
 ## Compte (après configuration de Supabase)
 
 - [ ] [auto] Sans configuration : page « Mode local » ; [auto] fusion de deux progressions.

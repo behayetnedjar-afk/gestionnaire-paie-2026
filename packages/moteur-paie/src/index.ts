@@ -25,4 +25,6 @@ export {
   type ResultatBulletin,
   type LigneBulletin,
   type ElementMontant,
+  type HeuresMajorees,
+  type CotisationConventionnelle,
 } from './bulletin/calculer-bulletin';

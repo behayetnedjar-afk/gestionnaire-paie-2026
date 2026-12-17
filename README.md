@@ -41,6 +41,8 @@ Ouvrir ensuite http://localhost:8000/site/
 | Compte | Inscription / connexion e-mail via Supabase (facultatif), synchronisation de la progression — voir [livrables/06_configuration_compte_supabase.md](livrables/06_configuration_compte_supabase.md) |
 | Apprendre › Cours | Module 1 avec sommaire, suivi de lecture, impression PDF (modules 2 à 10 en préparation) |
 | Apprendre › Fiches | 10 fiches synthèse transverses, impression PDF |
+| Apprendre › Conventions collectives | Résumés HCR (1979), BTP (1596/1597/2609/2420), commerce alimentaire (2216), Syntec (1486), métallurgie (3248) : ce qui change sur le bulletin, pièges, liens Légifrance ; règles conventionnelles chiffrées marquées À VÉRIFIER — [packages/contenu/conventions/](packages/contenu/conventions/) |
+| S'entraîner › Sujets d'examen | 5 bulletins sous 5 conventions (entreprises fictives) : sujet, chronomètre, auto-vérification du brut et du net, corrigé détaillé et bulletin calculé par le moteur — [packages/contenu/cas-examen/](packages/contenu/cas-examen/) |
 | Apprendre › Glossaire | 65 termes et sigles, filtre, liens vers les modules |
 | S'entraîner › QCM du référentiel | **200 questions** couvrant les 10 modules et les blocs BC01 / BC02 (40 % faciles, 40 % moyennes, 20 % difficiles, 34 calculs), filtres par bloc, module, thème, niveau ; séries de 10 / 20 / 40 au hasard — [packages/contenu/qcm-referentiel.json](packages/contenu/qcm-referentiel.json) |
 | S'entraîner › QCM du module 1 | Questions corrigées, filtres par niveau, thème ou dernières erreurs |

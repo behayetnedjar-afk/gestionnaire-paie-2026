@@ -15,6 +15,25 @@ export interface ElementMontant {
   montant: number;
 }
 
+/** Heures majorées à un taux fixé par la convention collective (ex. HCR : 10 % et 20 %). */
+export interface HeuresMajorees {
+  libelle: string;
+  heures: number;
+  /** Taux de majoration en % (10 pour +10 %). */
+  majoration: number;
+  nature: 'supplementaire' | 'complementaire';
+}
+
+/** Cotisation propre à la convention ou à l'entreprise (prévoyance non cadre, caisse de branche…). */
+export interface CotisationConventionnelle {
+  libelle: string;
+  assiette: 'brut' | 'tranche_A' | 'tranche_B' | 'tranche_1' | 'tranche_2';
+  tauxSalarial: number;
+  tauxPatronal: number;
+  /** Prévoyance complémentaire : part patronale dans l'assiette CSG/CRDS et du forfait social. */
+  prevoyance?: boolean;
+}
+
 export interface SaisieBulletin {
   statut: 'non_cadre' | 'cadre';
   /** Effectif de l'entreprise (seuils 11, 20, 50). */
@@ -31,6 +50,10 @@ export interface SaisieBulletin {
   /** Heures complémentaires du mois (temps partiel). */
   heuresComplementaires10?: number;
   heuresComplementaires25?: number;
+  /** Heures majorées à des taux conventionnels (en plus des champs ci-dessus). */
+  heuresMajorees?: HeuresMajorees[];
+  /** Cotisations conventionnelles supplémentaires. */
+  cotisationsConventionnelles?: CotisationConventionnelle[];
   /** Primes et retenues soumises à cotisations. */
   elementsSoumis?: ElementMontant[];
   /** Avantages en nature (soumis, puis déduits du net payé). */
@@ -130,6 +153,10 @@ export function calculerBulletin(saisie: SaisieBulletin, donneesParametres: unkn
     ['HC10', 'Heures complémentaires à 10 %', saisie.heuresComplementaires10, 1.1],
     ['HC25', 'Heures complémentaires à 25 %', saisie.heuresComplementaires25, 1.25],
   ];
+  for (const h of saisie.heuresMajorees ?? []) {
+    const prefixe = h.nature === 'supplementaire' ? 'HS' : 'HC';
+    majorees.push([`${prefixe}${h.majoration}`, h.libelle, h.heures, 1 + h.majoration / 100]);
+  }
   let montantHeuresMajorees = 0;
   let heuresSup = 0;
   let heuresMajorees = 0;
@@ -204,6 +231,12 @@ export function calculerBulletin(saisie: SaisieBulletin, donneesParametres: unkn
   if (saisie.statut === 'cadre') {
     prevoyancePatronale = cot('PREV_CADRE', 'Prévoyance cadres (minimum conventionnel)', t.A, p.cotisation('prevoyance_cadres_minimum')).montantPatronal ?? 0;
   }
+  // Cotisations conventionnelles (prévoyance non cadre, caisses de branche…)
+  const assiettes = { brut, tranche_A: t.A, tranche_B: t.B, tranche_1: t.T1, tranche_2: t.T2 };
+  (saisie.cotisationsConventionnelles ?? []).forEach((c, k) => {
+    const l = cot(`CONV${k + 1}`, c.libelle, arrondir(assiettes[c.assiette]), { salarial: c.tauxSalarial, patronal: c.tauxPatronal });
+    if (c.prevoyance) prevoyancePatronale += l.montantPatronal ?? 0;
+  });
   const santeSal = arrondir(saisie.complementaireSante?.salarial ?? 0);
   const santePat = arrondir(saisie.complementaireSante?.patronal ?? 0);
   if (santeSal || santePat) {

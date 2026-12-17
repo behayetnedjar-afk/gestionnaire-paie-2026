@@ -1,0 +1,339 @@
+[
+  {
+    "id": "hcr-cuisinier",
+    "titre": "Restaurant : cuisinier à 39 heures, nourri sur place",
+    "ccn": "Hôtels, cafés, restaurants (HCR)",
+    "idcc": "1979",
+    "ancre": "1-hotels-cafes-restaurants-hcr-idcc-1979",
+    "bloc": "BC01 / BC02",
+    "niveau": "moyen",
+    "duree": 45,
+    "periode": "novembre 2026",
+    "entreprise": {
+      "nom": "Restaurant Le Petit Bouchon (entreprise fictive)",
+      "details": ["Restauration traditionnelle", "Effectif : 15 salariés", "Taux AT/MP notifié : 2,10 %", "Commune non soumise au versement mobilité"]
+    },
+    "salarie": {
+      "nom": "Karim B. (personnage fictif)",
+      "details": ["Cuisinier, niveau II échelon 2 (classification retenue par le sujet)", "Non-cadre, CDI, 39 heures par semaine", "Taux horaire : 13,20 €", "Taux de prélèvement à la source : 2,5 %"]
+    },
+    "donnees": [
+      "L'horaire contractuel de 39 heures se décompose en 151,67 heures au taux normal et 17,33 heures supplémentaires structurelles par mois (36e à 39e heure).",
+      "Semaine du 16 novembre : 43 heures travaillées, soit 4 heures de la 40e à la 43e heure, en plus des heures structurelles.",
+      "Le salarié a pris 44 repas sur place au cours du mois.",
+      "Complémentaire santé : 18,00 € à la charge du salarié et 18,00 € à la charge de l'employeur par mois."
+    ],
+    "valeursSujet": [
+      "Majoration des heures de la 36e à la 39e heure : 10 % ; de la 40e à la 43e heure : 20 %.",
+      "Valeur d'un repas (avantage en nature) : 4,30 €.",
+      "Prévoyance conventionnelle : 0,40 % salarial et 0,40 % patronal sur la tranche A."
+    ],
+    "travail": [
+      "Calculez le salaire brut du mois en détaillant chaque élément.",
+      "Établissez le bulletin de paie : cotisations, nets, coût employeur.",
+      "Pourquoi l'avantage en nature nourriture est-il ajouté au brut puis retranché du net ?",
+      "Les heures structurelles ouvrent-elles droit à la réduction de cotisations salariales sur heures supplémentaires ?",
+      "Un jour où l'établissement sert des repas, le salarié n'est pas nourri. Que lui doit l'employeur ?"
+    ],
+    "saisie": {
+      "statut": "non_cadre",
+      "effectif": 15,
+      "salaireBase": 2002.04,
+      "tauxHoraire": 13.2,
+      "heuresMajorees": [
+        { "libelle": "Heures supplémentaires structurelles à 10 % (36e–39e)", "heures": 17.33, "majoration": 10, "nature": "supplementaire" },
+        { "libelle": "Heures supplémentaires à 20 % (40e–43e)", "heures": 4, "majoration": 20, "nature": "supplementaire" }
+      ],
+      "avantagesNature": [{ "libelle": "nourriture (44 repas × 4,30 €)", "montant": 189.2 }],
+      "tauxAT": 2.1,
+      "complementaireSante": { "salarial": 18, "patronal": 18 },
+      "cotisationsConventionnelles": [
+        { "libelle": "Prévoyance conventionnelle (taux retenus par le sujet)", "assiette": "tranche_A", "tauxSalarial": 0.4, "tauxPatronal": 0.4, "prevoyance": true }
+      ],
+      "prelevementSource": { "taux": 2.5 }
+    },
+    "corrige": {
+      "brut": [
+        ["Salaire de base", "151,67 h × 13,20 €", 2002.04],
+        ["Heures structurelles à 10 %", "17,33 h × (13,20 × 1,10 = 14,52 €)", 251.63],
+        ["Heures à 20 %", "4 h × (13,20 × 1,20 = 15,84 €)", 63.36],
+        ["Avantage en nature nourriture", "44 repas × 4,30 €", 189.2]
+      ],
+      "commentaires": [
+        "Les 21,33 heures supplémentaires (17,33 + 4) ouvrent droit à la réduction de cotisations salariales et, l'entreprise ayant moins de 20 salariés, à la déduction forfaitaire patronale de 1,50 € par heure.",
+        "La part patronale de prévoyance entre dans l'assiette de la CSG/CRDS et du forfait social de 8 % (entreprise de 11 salariés et plus), comme la part patronale de complémentaire santé.",
+        "L'avantage en nature est retranché après le net imposable : il a été perçu sous forme de repas."
+      ],
+      "reponses": [
+        { "q": "Pourquoi l'avantage en nature nourriture est-il ajouté au brut puis retranché du net ?", "r": "Les repas fournis gratuitement sont un élément de rémunération : ils entrent dans l'assiette des cotisations et de l'impôt. Comme le salarié les a déjà reçus en nature, leur valeur est retranchée du net à payer pour ne pas les payer deux fois." },
+        { "q": "Les heures structurelles ouvrent-elles droit à la réduction de cotisations salariales ?", "r": "Oui. Ce sont des heures supplémentaires au sens du Code du travail (au-delà de 35 heures), même si elles sont prévues au contrat et payées chaque mois. Elles bénéficient de la réduction de cotisations salariales, de l'exonération d'impôt dans la limite annuelle et, sous 20 salariés, de la déduction forfaitaire patronale." },
+        { "q": "Le salarié n'est pas nourri un jour où l'établissement sert des repas : que lui doit-on ?", "r": "Une indemnité compensatrice de nourriture, prévue par la convention collective et soumise à cotisations comme du salaire. Son montant est fixé par la convention (À VÉRIFIER sur Légifrance)." }
+      ]
+    }
+  },
+  {
+    "id": "btp-macon",
+    "titre": "Bâtiment : maçon sur chantier, petits déplacements",
+    "ccn": "Bâtiment — ouvriers, entreprises de plus de 10 salariés",
+    "idcc": "1597",
+    "ancre": "2-batiment-btp-idcc-1596-1597-2609-2420",
+    "bloc": "BC02",
+    "niveau": "moyen",
+    "duree": 45,
+    "periode": "octobre 2026",
+    "entreprise": {
+      "nom": "Bâti-Sud Maçonnerie (entreprise fictive)",
+      "details": ["Gros œuvre", "Effectif : 25 salariés", "Taux AT/MP notifié : 4,50 %", "Versement mobilité de la commune : 1,00 %", "Affiliée à une caisse de congés payés du BTP", "N'applique pas la déduction forfaitaire spécifique (DFS)"]
+    },
+    "salarie": {
+      "nom": "Lucas D. (personnage fictif)",
+      "details": ["Maçon, ouvrier professionnel niveau III position 1 (classification retenue par le sujet)", "Non-cadre, CDI, 35 heures par semaine", "Taux horaire : 14,80 €", "Taux de prélèvement à la source : 1,8 %"]
+    },
+    "donnees": [
+      "Deux semaines à 38 heures : 6 heures supplémentaires majorées à 25 %.",
+      "20 jours travaillés sur un chantier situé en zone 2.",
+      "Aucun congé pris ce mois-ci.",
+      "Complémentaire santé : 20,00 € salarié et 20,00 € employeur par mois."
+    ],
+    "valeursSujet": [
+      "Indemnité de panier : 11,00 € par jour, conforme au barème d'exonération des frais professionnels.",
+      "Indemnité de trajet zone 2 : 3,10 € par jour, soumise à cotisations.",
+      "Prévoyance de branche : 0,60 % salarial et 1,20 % patronal sur la tranche A."
+    ],
+    "travail": [
+      "Calculez le salaire brut du mois en détaillant chaque élément.",
+      "Établissez le bulletin de paie : cotisations, nets, coût employeur.",
+      "Pourquoi l'indemnité de panier ne figure-t-elle pas dans le brut ?",
+      "Le salarié prend une semaine de congés en novembre. Qui lui verse l'indemnité de congés payés ?",
+      "Quelle conséquence aurait l'application de la DFS par l'employeur ?"
+    ],
+    "saisie": {
+      "statut": "non_cadre",
+      "effectif": 25,
+      "salaireBase": 2244.72,
+      "tauxHoraire": 14.8,
+      "heuresSup25": 6,
+      "elementsSoumis": [{ "libelle": "Indemnité de trajet zone 2 (20 j × 3,10 €)", "montant": 62 }],
+      "tauxAT": 4.5,
+      "tauxVersementMobilite": 1,
+      "complementaireSante": { "salarial": 20, "patronal": 20 },
+      "cotisationsConventionnelles": [
+        { "libelle": "Prévoyance BTP (taux retenus par le sujet)", "assiette": "tranche_A", "tauxSalarial": 0.6, "tauxPatronal": 1.2, "prevoyance": true }
+      ],
+      "remboursementsFrais": 220,
+      "prelevementSource": { "taux": 1.8 }
+    },
+    "corrige": {
+      "brut": [
+        ["Salaire de base", "151,67 h × 14,80 €", 2244.72],
+        ["Heures supplémentaires à 25 %", "6 h × (14,80 × 1,25 = 18,50 €)", 111],
+        ["Indemnité de trajet zone 2", "20 j × 3,10 €", 62]
+      ],
+      "commentaires": [
+        "Indemnité de panier : 20 j × 11,00 € = 220,00 €, ajoutée au net payé sans être soumise à cotisations ni à l'impôt (remboursement de frais).",
+        "Entreprise de 20 salariés ou plus : pas de déduction forfaitaire patronale sur les heures supplémentaires.",
+        "Point d'attention : pour les entreprises affiliées à une caisse de congés payés, la réduction générale fait l'objet d'un ajustement spécifique (À VÉRIFIER sur boss.gouv.fr), non appliqué par le simulateur."
+      ],
+      "reponses": [
+        { "q": "Pourquoi l'indemnité de panier ne figure-t-elle pas dans le brut ?", "r": "C'est un remboursement de frais professionnels (repas pris sur le chantier). Dans la limite du barème d'exonération, il n'est ni soumis à cotisations ni imposable : il s'ajoute au net à payer, après le calcul des cotisations." },
+        { "q": "Qui verse l'indemnité de congés payés ?", "r": "La caisse de congés payés du BTP, à laquelle l'entreprise cotise. Sur le bulletin de novembre, l'employeur ne paie pas la semaine de congés : il constate l'absence, et la caisse indemnise directement le salarié." },
+        { "q": "Quelle conséquence aurait l'application de la DFS ?", "r": "L'assiette des cotisations serait réduite d'un abattement forfaitaire (taux 2026 À VÉRIFIER), après réintégration des indemnités de frais (panier) dans l'assiette. La DFS diminue les cotisations, donc les futurs droits sociaux : elle suppose une procédure (accord, avis du CSE ou accord des salariés)." }
+      ]
+    }
+  },
+  {
+    "id": "commerce-employee",
+    "titre": "Supermarché : prime annuelle et absence en décembre",
+    "ccn": "Commerce de détail et de gros à prédominance alimentaire",
+    "idcc": "2216",
+    "ancre": "3-commerce-de-detail-et-de-gros-a-predominance-alimentaire-idcc-2216",
+    "bloc": "BC01 / BC02",
+    "niveau": "moyen",
+    "duree": 45,
+    "periode": "décembre 2026",
+    "entreprise": {
+      "nom": "SuperFrais Distribution (entreprise fictive)",
+      "details": ["Supermarché", "Effectif : 80 salariés", "Taux AT/MP notifié : 1,80 %", "Versement mobilité de la commune : 1,75 %"]
+    },
+    "salarie": {
+      "nom": "Inès M. (personnage fictif)",
+      "details": ["Employée commerciale, niveau III (classification retenue par le sujet)", "Non-cadre, CDI, 35 heures par semaine, 4 ans d'ancienneté", "Salaire de base : 1 920,00 €, pauses rémunérées comprises", "Taux de prélèvement à la source : 4,1 %"]
+    },
+    "donnees": [
+      "3 heures supplémentaires majorées à 25 % (semaine du 14 décembre).",
+      "Une journée d'absence non rémunérée de 7 heures, retenue au taux horaire du salaire de base.",
+      "Complémentaire santé : 22,00 € salarié et 33,00 € employeur par mois."
+    ],
+    "valeursSujet": [
+      "Prime annuelle versée en décembre, égale à 100 % du salaire de base mensuel.",
+      "Les pauses rémunérées sont comprises dans le salaire de base et ne constituent pas du temps de travail effectif."
+    ],
+    "travail": [
+      "Calculez le salaire brut du mois en détaillant chaque élément.",
+      "Établissez le bulletin de paie : cotisations, nets, coût employeur.",
+      "Les pauses rémunérées comptent-elles pour le décompte des heures supplémentaires ?",
+      "La prime annuelle fait-elle dépasser le plafond du mois ? Que se passerait-il si c'était le cas ?"
+    ],
+    "saisie": {
+      "statut": "non_cadre",
+      "effectif": 80,
+      "salaireBase": 1920,
+      "heuresSup25": 3,
+      "elementsSoumis": [
+        { "libelle": "Prime annuelle conventionnelle", "montant": 1920 },
+        { "libelle": "Absence non rémunérée (7 h × 12,6591 €)", "montant": -88.61 }
+      ],
+      "tauxAT": 1.8,
+      "tauxVersementMobilite": 1.75,
+      "complementaireSante": { "salarial": 22, "patronal": 33 },
+      "prelevementSource": { "taux": 4.1 }
+    },
+    "corrige": {
+      "brut": [
+        ["Salaire de base", "151,67 h × 12,6591 € (1 920,00 / 151,67)", 1920],
+        ["Heures supplémentaires à 25 %", "3 h × (12,6591 × 1,25 = 15,8239 €)", 47.47],
+        ["Prime annuelle conventionnelle", "100 % × 1 920,00 €", 1920],
+        ["Absence non rémunérée", "− 7 h × 12,6591 €", -88.61]
+      ],
+      "commentaires": [
+        "Brut du mois : 3 798,86 €, inférieur au plafond mensuel de 4 005 € : toutes les cotisations plafonnées portent sur la totalité du brut.",
+        "Entreprise de 50 salariés et plus : FNAL à 0,50 % sur la totalité du salaire, pas de déduction forfaitaire patronale sur les heures supplémentaires.",
+        "La réduction générale est calculée sur l'année : le simulateur l'apprécie sur le mois, ce qui sous-estime l'effet d'une prime versée en une fois (voir les hypothèses de calcul)."
+      ],
+      "reponses": [
+        { "q": "Les pauses rémunérées comptent-elles pour le décompte des heures supplémentaires ?", "r": "Non. Les pauses sont payées en application de la convention, mais elles ne sont pas du temps de travail effectif : seules les heures de travail effectif au-delà de 35 heures par semaine sont des heures supplémentaires." },
+        { "q": "La prime annuelle fait-elle dépasser le plafond du mois ?", "r": "Non : 3 798,86 € < 4 005 €. Si le brut dépassait le plafond, la fraction excédentaire échapperait aux cotisations plafonnées du mois, sous réserve de la régularisation progressive : on compare le cumul des salaires au cumul des plafonds depuis le 1er janvier." }
+      ]
+    }
+  },
+  {
+    "id": "syntec-ingenieur",
+    "titre": "Société de conseil : ingénieur cadre en forfait, prime de vacances",
+    "ccn": "Bureaux d'études techniques, ingénieurs-conseils, sociétés de conseils (Syntec)",
+    "idcc": "1486",
+    "ancre": "4-bureaux-d-etudes-techniques-ingenieurs-conseils-societes-de-conseils-syntec-idcc-1486",
+    "bloc": "BC01",
+    "niveau": "difficile",
+    "duree": 60,
+    "periode": "juin 2026",
+    "entreprise": {
+      "nom": "Optima Conseil & Ingénierie (entreprise fictive)",
+      "details": ["Bureau d'études et conseil", "Effectif : 45 salariés", "Taux AT/MP notifié : 0,70 %", "Versement mobilité de la commune : 2,00 %"]
+    },
+    "salarie": {
+      "nom": "Thomas L. (personnage fictif)",
+      "details": ["Ingénieur d'études, cadre (IC)", "Forfait en heures « modalité 2 » (réalisation de missions)", "Rémunération forfaitaire mensuelle : 3 400,00 €", "Taux de prélèvement à la source : 6,2 %"]
+    },
+    "donnees": [
+      "Les heures accomplies dans la limite du forfait sont comprises dans la rémunération forfaitaire.",
+      "La prime de vacances est versée en juin.",
+      "Masse globale des indemnités de congés payés de l'exercice : 180 000 € ; prime répartie à parts égales entre les 45 salariés.",
+      "Complémentaire santé : 35,00 € salarié et 52,50 € employeur par mois."
+    ],
+    "valeursSujet": [
+      "Prime de vacances : 10 % de la masse globale des indemnités de congés payés.",
+      "Minimum conventionnel de la position du salarié : 2 900,00 € par mois.",
+      "En modalité 2, la rémunération doit être au moins égale à 115 % du minimum conventionnel."
+    ],
+    "travail": [
+      "Vérifiez que la rémunération respecte la condition du forfait en modalité 2.",
+      "Calculez la prime de vacances et le salaire brut du mois.",
+      "Établissez le bulletin de paie : cotisations, nets, coût employeur.",
+      "Quelles cotisations sont propres au statut cadre sur ce bulletin ?",
+      "Le salarié a travaillé 38 heures certaines semaines. Faut-il payer des heures supplémentaires ?"
+    ],
+    "saisie": {
+      "statut": "cadre",
+      "effectif": 45,
+      "salaireBase": 3400,
+      "elementsSoumis": [{ "libelle": "Prime de vacances", "montant": 400 }],
+      "tauxAT": 0.7,
+      "tauxVersementMobilite": 2,
+      "complementaireSante": { "salarial": 35, "patronal": 52.5 },
+      "prelevementSource": { "taux": 6.2 }
+    },
+    "corrige": {
+      "brut": [
+        ["Rémunération forfaitaire", "Forfait modalité 2", 3400],
+        ["Prime de vacances", "10 % × 180 000 € = 18 000 € ; 18 000 / 45 salariés", 400]
+      ],
+      "commentaires": [
+        "Contrôle du forfait : 115 % × 2 900,00 = 3 335,00 € ≤ 3 400,00 € : la condition est respectée.",
+        "Brut du mois : 3 800,00 €, inférieur au plafond de 4 005 € : pas de tranche 2 ni de CET.",
+        "Statut cadre : APEC sur la rémunération jusqu'à 4 plafonds et prévoyance cadres d'au moins 1,50 % de la tranche 1, à la charge de l'employeur ; celle-ci entre dans l'assiette CSG/CRDS et du forfait social (8 %)."
+      ],
+      "reponses": [
+        { "q": "Quelles cotisations sont propres au statut cadre ?", "r": "La contribution APEC (part salariale et part patronale) et la prévoyance cadres minimale de 1,50 % de la tranche 1, à la charge de l'employeur (ANI du 17 novembre 2017). La part patronale de prévoyance est soumise à la CSG/CRDS et au forfait social de 8 % (11 salariés et plus)." },
+        { "q": "Faut-il payer des heures supplémentaires pour des semaines de 38 heures ?", "r": "Non, tant que les heures restent dans la limite du forfait de la modalité 2 : elles sont déjà rémunérées par le forfait. Seules les heures au-delà de la limite prévue par l'accord (À VÉRIFIER) seraient des heures supplémentaires à payer en plus." }
+      ]
+    }
+  },
+  {
+    "id": "metallurgie-technicienne",
+    "titre": "Industrie : technicienne en équipes, prime d'ancienneté",
+    "ccn": "Métallurgie",
+    "idcc": "3248",
+    "ancre": "5-metallurgie-idcc-3248",
+    "bloc": "BC01 / BC02",
+    "niveau": "moyen",
+    "duree": 45,
+    "periode": "septembre 2026",
+    "entreprise": {
+      "nom": "MécaPrécis Industrie (entreprise fictive)",
+      "details": ["Usinage de précision", "Effectif : 120 salariés", "Taux AT/MP notifié : 2,40 %", "Versement mobilité de la commune : 1,60 %"]
+    },
+    "salarie": {
+      "nom": "Sophie R. (personnage fictif)",
+      "details": ["Technicienne de maintenance, emploi non-cadre (classe d'emplois retenue par le sujet)", "CDI, 35 heures par semaine en équipes successives, 8 ans d'ancienneté", "Salaire de base : 2 450,00 €", "Taux de prélèvement à la source : 3,4 %"]
+    },
+    "donnees": [
+      "Travail en équipes successives tout le mois.",
+      "Aucune heure supplémentaire ni absence.",
+      "Salaire de base cumulé sur les 12 derniers mois : 29 400,00 €.",
+      "Complémentaire santé : 25,00 € salarié et 37,50 € employeur par mois."
+    ],
+    "valeursSujet": [
+      "Prime d'ancienneté mensuelle, calculée selon la convention : 98,00 €.",
+      "Prime d'équipe mensuelle : 120,00 €.",
+      "Salaire minimum hiérarchique (SMH) annuel de la classe d'emplois : 27 500,00 € ; la prime d'ancienneté n'entre pas dans la comparaison.",
+      "Prévoyance de branche : 0,30 % salarial et 0,30 % patronal sur la tranche A."
+    ],
+    "travail": [
+      "Vérifiez le respect du salaire minimum hiérarchique.",
+      "Calculez le salaire brut du mois en détaillant chaque élément.",
+      "Établissez le bulletin de paie : cotisations, nets, coût employeur.",
+      "Pourquoi la prime d'ancienneté doit-elle figurer sur une ligne distincte ?"
+    ],
+    "saisie": {
+      "statut": "non_cadre",
+      "effectif": 120,
+      "salaireBase": 2450,
+      "elementsSoumis": [
+        { "libelle": "Prime d'ancienneté (8 ans)", "montant": 98 },
+        { "libelle": "Prime d'équipe", "montant": 120 }
+      ],
+      "tauxAT": 2.4,
+      "tauxVersementMobilite": 1.6,
+      "complementaireSante": { "salarial": 25, "patronal": 37.5 },
+      "cotisationsConventionnelles": [
+        { "libelle": "Prévoyance de branche (taux retenus par le sujet)", "assiette": "tranche_A", "tauxSalarial": 0.3, "tauxPatronal": 0.3, "prevoyance": true }
+      ],
+      "prelevementSource": { "taux": 3.4 }
+    },
+    "corrige": {
+      "brut": [
+        ["Salaire de base", "Mensualisé 35 h", 2450],
+        ["Prime d'ancienneté", "Montant donné par le sujet", 98],
+        ["Prime d'équipe", "Montant donné par le sujet", 120]
+      ],
+      "commentaires": [
+        "Contrôle du minimum : on compare des montants annuels. 29 400,00 € ≥ 27 500,00 € : le SMH est respecté.",
+        "Entreprise de 50 salariés et plus : FNAL à 0,50 % sur la totalité du salaire.",
+        "Les deux primes sont des éléments de salaire soumis à cotisations et imposables."
+      ],
+      "reponses": [
+        { "q": "Pourquoi la prime d'ancienneté doit-elle figurer sur une ligne distincte ?", "r": "Parce qu'elle a son propre régime conventionnel : elle est calculée selon une formule propre et, selon la règle retenue par le sujet, elle n'entre pas dans la comparaison avec le salaire minimum hiérarchique. Une ligne distincte permet de contrôler son montant et de vérifier le minimum." }
+      ]
+    }
+  }
+]

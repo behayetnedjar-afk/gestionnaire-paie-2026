@@ -18,7 +18,8 @@
     examen: [30, 'Examen blanc terminé'],
     examenReussi: [70, 'Examen blanc réussi (70 % et plus)'],
     flashcards: [15, 'Séance de flashcards'],
-    oral: [15, 'Question d\'oral acquise']
+    oral: [15, 'Question d\'oral acquise'],
+    casExamen: [30, 'Sujet d\'examen corrigé']
   };
   var NIVEAUX = [
     { nom: 'Stagiaire', min: 0, emoji: '🎒' },

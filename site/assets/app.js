@@ -35,6 +35,8 @@
     calendrier: CONTENU + 'calendrier-social-2026.json',
     oral: CONTENU + 'oral.json',
     qcmReferentiel: CONTENU + 'qcm-referentiel.json',
+    conventions: CONTENU + 'conventions/conventions-collectives.md',
+    casExamen: CONTENU + 'cas-examen/cas-examen.json',
     module: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/module-' + String(n).padStart(2, '0') + '.md'; },
     qcm: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/qcm.json'; },
     flashcards: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/flashcards.json'; }
@@ -149,7 +151,8 @@
       if (J) {
         titres.filter(function (t) { return t.niveau === 2; }).forEach(function (t) {
           var cle = null;
-          if (!numeroModule) cle = 'fiche-' + t.id;
+          if (!numeroModule && url === CHEMINS.conventions) cle = /^\d/.test(t.texte) ? 'ccn-' + t.id : null; // une convention = un statut
+          else if (!numeroModule) cle = 'fiche-' + t.id;
           else if (/cas pratique|exercice|travaux pratiques/i.test(t.texte)) cle = 'exo-' + numeroModule + '-' + t.id;
           if (cle) t.el.insertAdjacentHTML('afterend', J.controleStatut(cle, t.texte));
         });
@@ -269,6 +272,8 @@
         carte('📝', 'revisions', 'Révisions', 'QCM et examen blanc', ['200 questions du référentiel, BC01 et BC02', 'Examen blanc 60 questions / 90 min', 'Aménagement du temps (+1/3)'], '<a class="bouton" href="#/qcm/ref">200 QCM</a><a class="bouton secondaire" href="#/examen">Examen blanc</a>') +
         carte('📊', 'revisions', 'Révisions', 'Ma progression', ['Progression globale et par bloc', 'Courbe des scores, XP et badges', 'Objectif quotidien, série de jours'], '<a class="bouton" href="#/tableau-de-bord">Ouvrir</a>') +
         carte('🗓️', 'revisions', 'Révisions', 'Planning de révision', ['Réparti jusqu\'au jour de l\'épreuve', 'Priorité aux points faibles', 'Rappel quotidien'], '<a class="bouton" href="#/planning">Voir le planning</a>') +
+        carte('🤝', 'cours', 'Cours', 'Conventions collectives', ['HCR, BTP, commerce alimentaire, Syntec, métallurgie', 'Ce qui change sur le bulletin', 'Pièges d\'examen'], '<a class="bouton" href="#/conventions">Lire</a>') +
+        carte('🧾', 'cas', 'Cas pratiques', 'Sujets d\'examen', ['5 bulletins sous 5 conventions', 'Chronomètre et auto-vérification', 'Corrigé calculé par le moteur'], '<a class="bouton" href="#/cas-examen">S\'entraîner</a>') +
         carte('🎤', 'oral', 'Oral', 'Entraînement oral', ['Questions tirées au sort par bloc', 'Chronomètre 30 min / 20 min', 'Réponse-modèle et auto-évaluation'], '<a class="bouton" href="#/oral">S\'entraîner</a>') +
         '</div>' +
         '<div class="titre-modules"><h2>Les 10 modules</h2><p class="legende-blocs">' +
@@ -633,6 +638,8 @@
       case 'compte': p = pageExterne('compte', 'Mon compte', parts[1]); break;
       case 'badges': p = pageExterne('badges', 'Mes badges'); break;
       case 'fiches': p = pageMarkdown(CHEMINS.fiches, 'Fiches synthèse', parts[1]); break;
+      case 'conventions': p = pageMarkdown(CHEMINS.conventions, 'Conventions collectives', parts[1]); break;
+      case 'cas-examen': p = pageExterne('casExamen', 'Sujets d\'examen', parts[1]); break;
       case 'parametres': p = pageParametres(); break;
       case 'simulateur': case 'calculateurs': p = pageOutil(nav); break;
       case 'tableau-de-bord': p = pageExterne('tableauDeBord', 'Tableau de bord'); break;

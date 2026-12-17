@@ -228,6 +228,7 @@
       }));
     });
     taches.push(A().charger(C.fiches).then(function (md) { return sections(md, 'Fiches synthèse', '#/fiches/'); }));
+    taches.push(A().charger(C.conventions).then(function (md) { return sections(md, 'Conventions collectives', '#/conventions/'); }).catch(function () { return []; }));
     taches.push(A().charger(C.glossaire, true).then(function (g) {
       return g.map(function (t) { return { source: 'Glossaire', titre: t.terme + (t.sigle ? ' — ' + t.sigle : ''), texte: t.definition + ' ' + (t.reference || ''), lien: '#/glossaire/' + A().slug(t.terme) }; });
     }));

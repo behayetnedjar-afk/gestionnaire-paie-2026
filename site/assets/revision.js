@@ -468,6 +468,7 @@
         if (h.type === 'qcm') return (h.module === 'ref' ? 'QCM du référentiel' : 'QCM module ' + h.module) + ' : ' + h.bons + ' / ' + h.total + ' (' + h.pct + ' %)';
         if (h.type === 'examen') return 'Examen blanc : ' + h.bons + ' / ' + h.total + ' (' + h.pct + ' %)';
         if (h.type === 'flashcards') return 'Flashcards — ' + h.paquet + ' : ' + h.cartes + ' réponses';
+        if (h.type === 'cas') return 'Sujet d\'examen : ' + h.titre;
         if (h.type === 'oral') return 'Oral : ' + h.acquis + ' acquise(s) sur ' + h.questions + ' question(s)';
         return h.type;
       };

@@ -127,6 +127,7 @@
 
   var RUBRIQUES = [
     ['Santé', ['MALADIE', 'ALSACE', 'SANTE', 'PREV_CADRE']],
+    ['Cotisations conventionnelles', ['CONV1', 'CONV2', 'CONV3', 'CONV4', 'CONV5']],
     ['Accidents du travail — maladies professionnelles', ['ATMP']],
     ['Retraite', ['VIEIL_PLAF', 'VIEIL_DEPLAF', 'AGIRC_T1', 'CEG_T1', 'AGIRC_T2', 'CEG_T2', 'CET', 'APEC']],
     ['Famille', ['FAMILLE']],
@@ -197,7 +198,8 @@
       ['Net imposable', r.netImposable],
       ['Impôt sur le revenu prélevé à la source (' + (r.prelevementSource.type === 'neutre' ? 'taux neutre ' : 'taux personnalisé ') + pct(r.prelevementSource.taux) + ')', -r.prelevementSource.montant]
     ];
-    if (saisie.avantagesNature.length) nets.push(['Avantages en nature (déjà perçus en nature)', -saisie.avantagesNature[0].montant]);
+    var totalAN = (saisie.avantagesNature || []).reduce(function (s, a) { return s + a.montant; }, 0);
+    if (totalAN) nets.push(['Avantages en nature (déjà perçus en nature)', -Math.round(totalAN * 100) / 100]);
     if (saisie.remboursementsFrais) nets.push(['Remboursement de frais professionnels', saisie.remboursementsFrais]);
     if (saisie.acompte) nets.push(['Acompte', -saisie.acompte]);
 
@@ -473,5 +475,6 @@
     });
   }
 
-  window.PagesOutils = { simulateur: simulateur, calculateurs: calculateurs };
+  // bulletinHtml est réutilisé par les sujets d'examen (corrigés calculés par le moteur).
+  window.PagesOutils = { simulateur: simulateur, calculateurs: calculateurs, bulletinHtml: bulletinHtml };
 })();

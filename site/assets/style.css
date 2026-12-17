@@ -811,3 +811,19 @@ main.entree-page { animation: entree-page .34s var(--ease); }
   .chiffre, .nets, .bulletin-entete, .carte, .bloc, .jour-plan { box-shadow: none; }
   .jour-plan { break-inside: avoid; }
 }
+
+/* ---------- Sujets d'examen ---------- */
+.sujet-examen .tdb { margin-top: 12px; }
+.valeurs-sujet { border-left: 4px solid var(--u-cas); }
+.liste-essai { list-style: none; padding: 0; margin: 10px 0 0; }
+.liste-essai li { padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-weight: 600; }
+.liste-essai .ok-essai { background: var(--ok-doux); color: var(--ok); }
+.liste-essai .ko-essai { background: var(--ko-doux); color: var(--ko); }
+.corrige-examen { margin-top: 20px; }
+.corrige-examen h3 { margin-top: 24px; }
+.reponses-cas > div { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 12px 16px; margin-bottom: 10px; }
+.reponses-cas dt { font-weight: 700; }
+.reponses-cas dd { margin: 6px 0 0; }
+@media print { .corrige-examen[hidden] { display: none !important; } }
+/* Les listes de filtres aux libellés longs (QCM du référentiel) ne doivent pas élargir la page sur mobile. */
+.filtres select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
