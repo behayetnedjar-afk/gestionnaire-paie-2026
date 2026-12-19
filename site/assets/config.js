@@ -9,8 +9,8 @@
  * (localStorage) avec export / import JSON.
  */
 window.CONFIG = {
-  supabaseUrl: '',          // ex. 'https://abcdefghijkl.supabase.co'
-  supabaseCleAnon: '',      // ex. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+  supabaseUrl: 'https://ujsmpjzdooklmggdfmpq.supabase.co',
+  supabaseCleAnon: 'sb_publishable_OR4BDnd35-zRgxQMrPrLCQ_CCHYncGy', // clé publique « publishable » (pas la clé secrète)
 
   // Date de l'épreuve du Titre professionnel Gestionnaire de paie (RNCP37948).
   dateExamen: '2027-01-27',
