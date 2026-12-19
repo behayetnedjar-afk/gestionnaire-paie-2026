@@ -194,12 +194,28 @@
     var p = M.map(function (m, i) {
       return m.dispo ? A().charger(A().CHEMINS.flashcards(i + 1), true).then(function (c) { return { id: 'm' + (i + 1), titre: 'Module ' + (i + 1) + ' — ' + m.titre, cartes: c }; }) : null;
     }).filter(Boolean);
+    // 200 cartes du référentiel à réponses détaillées : un paquet par module (une carte n'appartient qu'à un paquet).
+    p.push(A().charger(A().CHEMINS.flashcardsReferentiel, true).then(function (cartes) {
+      return M.map(function (m, i) {
+        var n = i + 1;
+        return { id: 'ref-m' + n, titre: 'Référentiel · Module ' + n + ' — ' + m.titre, bloc: m.bloc, detaille: true,
+          cartes: cartes.filter(function (c) { return c.module === n; }) };
+      }).filter(function (pq) { return pq.cartes.length; });
+    }).catch(function () { return []; }));
     p.push(A().charger(A().CHEMINS.glossaire, true).then(function (g) {
       return { id: 'glossaire', titre: 'Glossaire — termes et sigles', cartes: g.map(function (t) {
         return { id: 'G-' + A().slug(t.terme), recto: t.terme + (t.sigle && t.sigle.length < 12 ? ' (' + t.sigle + ')' : ''), verso: t.definition, reference: t.reference };
       }) };
     }));
-    return Promise.all(p);
+    // Les paquets du référentiel arrivent groupés : on aplatit la liste.
+    return Promise.all(p).then(function (l) { return [].concat.apply([], l); });
+  }
+  /** Verso d'une carte : paragraphes, exemple, piège et référence. */
+  function versoHtml(c) {
+    return String(c.verso).split('\n').map(function (par) { return '<p>' + esc(par) + '</p>'; }).join('') +
+      (c.exemple ? '<p class="fc-exemple"><strong>Exemple :</strong> ' + esc(c.exemple) + '</p>' : '') +
+      (c.piege ? '<p class="fc-piege"><strong>Piège :</strong> ' + esc(c.piege) + '</p>' : '') +
+      (c.reference ? '<p class="param-note">' + esc(c.reference) + '</p>' : '');
   }
   function ajouterJours(jours) {
     var d = new Date(); d.setDate(d.getDate() + jours);
@@ -282,15 +298,22 @@
       var etats = Stock.lire('flashcards', {});
       main.innerHTML = '<div class="qcm"><h1>Flashcards</h1>' +
         '<p>Révision par <strong>répétition espacée</strong> : une carte bien connue revient de moins en moins souvent ; une carte ratée revient le lendemain. ' +
-        'Quelques minutes par jour suffisent.</p><div class="grille-modules">' +
-        liste.map(function (p) {
+        'Quelques minutes par jour suffisent.</p>' +
+        // Deux groupes : paquets du cours et du glossaire, puis les 200 cartes du référentiel (un paquet par module).
+        [['Cours et glossaire', liste.filter(function (p) { return !p.detaille; })],
+         ['Référentiel — 200 cartes à réponses détaillées', liste.filter(function (p) { return p.detaille; })]].map(function (g) {
+          if (!g[1].length) return '';
+          var total = g[1].reduce(function (s, p) { return s + p.cartes.length; }, 0);
+          return '<h2 class="titre-paquets">' + esc(g[0]) + ' <small class="param-note">' + total + ' cartes</small></h2><div class="grille-modules">' +
+        g[1].map(function (p) {
           var s = statsPaquet(p, etats);
           var aReviser = s.dues + Math.min(s.nouvelles, NOUVELLES_PAR_SEANCE);
-          return '<article class="carte"><span class="num">' + s.total + ' cartes</span><h3>' + esc(p.titre) + '</h3>' +
+          return '<article class="carte"><span class="num">' + s.total + ' cartes' + (p.bloc ? ' <span class="pastille-bloc ' + (p.bloc === 'BC02' ? 'bc2' : 'bc1') + '">' + p.bloc + '</span>' : '') + '</span><h3>' + esc(p.titre) + '</h3>' +
             '<ul><li>' + s.dues + ' à revoir aujourd\'hui</li><li>' + s.nouvelles + ' nouvelles</li><li>' + s.maitrisees + ' maîtrisées (intervalle ≥ 21 jours)</li></ul>' +
             '<div class="actions"><button type="button" class="bouton" data-paquet="' + p.id + '"' + (aReviser ? '' : ' disabled') + '>' +
             (aReviser ? 'Réviser ' + aReviser + ' carte' + (aReviser > 1 ? 's' : '') : 'À jour pour aujourd\'hui') + '</button></div></article>';
-        }).join('') + '</div></div>';
+        }).join('') + '</div>';
+        }).join('') + '</div>';
       main.querySelectorAll('[data-paquet]').forEach(function (b) {
         b.onclick = function () {
           var p = liste.filter(function (x) { return x.id === b.dataset.paquet; })[0];
@@ -320,8 +343,7 @@
         '<div class="scene-carte"><div class="flashcard" id="carte" aria-live="polite">' +
         '<div class="face face-recto"><span class="face-libelle">Question</span><p class="recto">' + esc(c.recto) + '</p>' +
         '<p class="param-note indice">Cliquez sur la carte ou appuyez sur Espace</p></div>' +
-        '<div class="face face-verso" id="verso" hidden><span class="face-libelle">Réponse</span><p class="rappel-recto">' + esc(c.recto) + '</p><hr><p>' + esc(c.verso) + '</p>' +
-        (c.reference ? '<p class="param-note">' + esc(c.reference) + '</p>' : '') + '</div></div></div>' +
+        '<div class="face face-verso" id="verso" hidden><span class="face-libelle">Réponse</span><p class="rappel-recto">' + esc(c.recto) + '</p><hr>' + versoHtml(c) + '</div></div></div>' +
         '<div class="qcm-actions" id="actions"><button type="button" class="bouton" id="montrer">Afficher la réponse <kbd>Espace</kbd></button></div>' +
         '<p class="param-note">Raccourcis : Espace pour retourner, puis 1 à 4 pour noter.</p></div>';
       var montrer = main.querySelector('#montrer');

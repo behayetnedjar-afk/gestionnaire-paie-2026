@@ -827,3 +827,9 @@ main.entree-page { animation: entree-page .34s var(--ease); }
 @media print { .corrige-examen[hidden] { display: none !important; } }
 /* Les listes de filtres aux libellés longs (QCM du référentiel) ne doivent pas élargir la page sur mobile. */
 .filtres select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+
+/* Flashcards : groupes de paquets et réponses détaillées */
+.titre-paquets { margin: 26px 0 12px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.flashcard .face-verso p { margin: 8px 0; font-size: 16.5px; line-height: 1.55; }
+.flashcard .fc-exemple { background: color-mix(in srgb, var(--u-memos) 14%, transparent); border-left: 4px solid var(--u-memos); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.flashcard .fc-piege { background: var(--ko-doux); border-left: 4px solid var(--ko); padding: 8px 12px; border-radius: 0 10px 10px 0; }

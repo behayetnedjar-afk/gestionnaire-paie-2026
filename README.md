@@ -48,7 +48,7 @@ Ouvrir ensuite http://localhost:8000/site/
 | S'entraîner › QCM du module 1 | Questions corrigées, filtres par niveau, thème ou dernières erreurs |
 | S'entraîner › Examen blanc | 60 questions / 90 min tirées de toute la banque, temps majoré +1/3, correction détaillée |
 | Mon suivi › Mes badges | Niveau (Stagiaire → Légende de la paie), XP, 15 badges, barème d'XP |
-| S'entraîner › Flashcards | Répétition espacée (SM-2), paquets module 1 et glossaire, raccourcis clavier |
+| S'entraîner › Flashcards | Répétition espacée (SM-2, boîtes type Leitner), raccourcis clavier ; paquets du module 1 et du glossaire, et **200 cartes du référentiel** à réponses détaillées (explication, exemple, piège, référence), 20 par module — [packages/contenu/flashcards-referentiel.json](packages/contenu/flashcards-referentiel.json) |
 | Outils › Simulateur | Bulletin de paie complet calculé par le moteur, impression / PDF |
 | Outils › Calculateurs | Heures sup., heures compl., congés payés, licenciement, fin de CDD, maintien de salaire, plafond, coût employeur |
 | Outils › Calendrier social | Échéances DSN 2026 avec report week-end / jours fériés, événements annuels |

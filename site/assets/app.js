@@ -37,6 +37,7 @@
     qcmReferentiel: CONTENU + 'qcm-referentiel.json',
     conventions: CONTENU + 'conventions/conventions-collectives.md',
     casExamen: CONTENU + 'cas-examen/cas-examen.json',
+    flashcardsReferentiel: CONTENU + 'flashcards-referentiel.json',
     module: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/module-' + String(n).padStart(2, '0') + '.md'; },
     qcm: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/qcm.json'; },
     flashcards: function (n) { return CONTENU + 'modules/' + MODULES[n - 1].dossier + '/flashcards.json'; }
